@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form VAlidation</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+</head>
+<style>
+    body{
+        text-align: center;
+        margin-top: 150px;
+    }
+</style>
+<body>
+    <h2>Form Validation</h2>
+
+    <form id="myForm">
+
+        <label>Name:</label>
+        <input type="text" id="name"><br><br>
+
+        <label>Email:</label>
+        <input type="text" id="email"><br><br>
+
+        <label>Password:</label>
+        <input type="password" id="password"><br><br>
+
+        <button type="submit" class="btn btn-primary">Submit</button>
+
+    </form>
+
+    <p id="error" style="color:red;"></p>
+
+    <script>
+        // -------- FORM VALIDATION --------
+
+        document.getElementById("myForm").addEventListener("submit", function (e) {
+
+            e.preventDefault();
+
+            let name = document.getElementById("name").value;
+            let email = document.getElementById("email").value;
+            let password = document.getElementById("password").value;
+
+            let error = document.getElementById("error");
+
+            let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (name === "") {
+                error.innerText = "Name cannot be empty";
+                error.style.color = "red"
+                return;
+            }else if (!emailPattern.test(email)) {
+                error.innerText = "Enter valid email";
+                 error.style.color = "red"
+                return;
+            }else if (password.length < 6) {
+                error.innerText = "Password must be at least 6 characters";
+                 error.style.color = "red"
+                return;
+            }else{
+                error.style.color = "green";
+                error.innerText = "Form submitted successfully!";
+            }
+
+           
+
+        });
+    </script>
+</body>
+</html>
